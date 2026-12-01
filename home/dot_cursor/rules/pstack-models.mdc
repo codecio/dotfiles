@@ -11,7 +11,7 @@ bug-fix: claude-sonnet-5-5-high
 perf-issue: claude-sonnet-5-5-high
 hillclimb: claude-sonnet-5-5-high
 judgment and prose: claude-sonnet-5-5-high
-arena runners: claude-sonnet-5-5-high, grok-4.7-high-fast
-arena cross-judge pool: grok-4.7-high-fast, claude-sonnet-5-5-high
+arena runners: claude-sonnet-5-5-high, gemini-4-neon-high
+arena cross-judge pool: gemini-4-neon-high, claude-sonnet-5-5-high
 swarm workers: composer-2.5
-interrogate reviewers: claude-sonnet-5-5-high, grok-4.7-high-fast
+interrogate reviewers: claude-sonnet-5-5-high, gemini-4-neon-high
