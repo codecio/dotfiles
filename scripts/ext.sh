@@ -157,7 +157,7 @@ cmd_dump() {
 # a bare run is always a preview. Extfile.ignore entries are never candidates.
 cmd_prune() {
   local -a doomed
-  local ext ed out total=0
+  local ext ed out total=0 failed=0
   local force=${EXT_PRUNE_FORCE:-0}
 
   for ed in $EDITORS; do
@@ -173,6 +173,7 @@ cmd_prune() {
           printf "  %s✓ removed%s  %s\n" "$GREEN" "$RESET" "$ext"
         else
           printf "  %s✗ failed%s   %s\n" "$RED" "$RESET" "$ext"
+          failed=$(( failed + 1 ))
         fi
       else
         printf "  %swould remove%s %s\n" "$YELLOW" "$RESET" "$ext"
@@ -185,7 +186,10 @@ cmd_prune() {
     return 0
   fi
 
-  if (( force )); then
+  if (( failed )); then
+    printf "\n%s✗ Pruned %d, failed %d.%s\n" "$RED" "$(( total - failed ))" "$failed" "$RESET"
+    return 1
+  elif (( force )); then
     printf "\n%s✓ Pruned %d extension(s).%s\n" "$GREEN" "$total" "$RESET"
   else
     printf "\n%sDry run — nothing was removed.%s\n" "$YELLOW" "$RESET"

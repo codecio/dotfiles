@@ -10,7 +10,7 @@ bad() { print "  FAIL $1"; (( fail++ )); }
 
 expect_force() {
   local want=$1 label=$2 out; shift 2
-  out=$(env -u FORCE make -s -n -C "$REPO" ext-prune REPO="$REPO" "$@" 2>&1)
+  out=$(env -u FORCE make -s -n -C "$REPO" ext-prune "$@" 2>&1)
   if [[ $out == "EXT_PRUNE_FORCE=$want "* ]]; then ok "$label -> $want"; else bad "$label -> want $want, got: $out"; fi
 }
 

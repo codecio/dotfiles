@@ -47,3 +47,5 @@ quick-terminal-position = top
 quick-terminal-animation-duration = 0.15
 keybind = global:cmd+ctrl+t=toggle_quick_terminal
 keybind = cmd+k=clear_screen
+# dot_zshrc binds this sequence to atuin search; Ctrl-R stays with fzf
+keybind = ctrl+shift+r=csi:114;6u
