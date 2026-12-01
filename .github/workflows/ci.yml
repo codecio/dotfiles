@@ -25,4 +25,4 @@ jobs:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
       - run: pip install pre-commit==4.6.2
-      - run: make lint test REPO="$GITHUB_WORKSPACE"
+      - run: make lint test

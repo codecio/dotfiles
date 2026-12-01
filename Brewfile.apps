@@ -7,7 +7,7 @@ cask "rectangle"
 # Configurable document editor that supports Markdown
 cask "typora"
 # AI-first productivity assistant for Microsoft 365
-cask "microsoft-365-copilot"
+cask "microsoft-copilot"
 
 # Security
 # Password manager with autofill and secure vault
@@ -29,7 +29,7 @@ cask "kap"
 # Write, edit, and chat about your code with AI
 # no-binaries skips the `code` symlink whose xattr postflight triggers a
 # macOS Sequoia Gatekeeper/TCC prompt inside the signed app bundle.
-cask "cursor", args: { "no-binaries": true }
+cask "grok-build-app", args: { "no-binaries": true }
 # Open-source code editor
 cask "visual-studio-code"
 # Anthropic Claude desktop chat app
@@ -42,8 +42,6 @@ cask "postman"
 cask "dbeaver-community"
 # Eclipse-based LDAP browser and directory client
 cask "apache-directory-studio"
-# Brings the power of Copilot coding agent directly to your terminal
-cask "copilot-cli"
 # GUI replacement for the Java command-line utilities keytool and jarsigner
 cask "keystore-explorer"
 

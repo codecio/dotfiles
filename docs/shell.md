@@ -10,7 +10,7 @@ Config paths in the chezmoi `home/` tree and live destinations after `chezmoi ap
 | Repo source | Destination |
 |-------------|-------------|
 | `home/dot_zshrc` | `~/.zshrc` |
-| `home/dot_zprofile` | `~/.zprofile` |
+| `home/dot_zprofile.tmpl` | `~/.zprofile` |
 | `home/dot_zshenv` | `~/.zshenv` |
 
 **Prompt:** Starship (`eval "$(starship init zsh)"`).
@@ -54,6 +54,8 @@ Minimal config with character prompt symbols. Extend as needed.
 `dot_zshrc` sources **only** `~/.config/fzf/fzf.zsh` (not `~/.fzf.zsh`). That file adds fzf to `PATH`, loads completion, and installs key bindings from the Homebrew fzf package. An old `~/.fzf.zsh` from `fzf/install` is unused and can be deleted.
 
 **Appearance** (`FZF_DEFAULT_OPTS` in `dot_zshrc`): Tokyo Night palette, `--border=rounded`.
+
+**History search:** Ctrl+R opens fzf. Ctrl+Shift+R opens atuin in Ghostty only, through a `keybind` in the Ghostty config that sends the sequence `dot_zshrc` binds. Up arrow opens atuin in every terminal.
 
 **Previews** (gated on installed tools):
 

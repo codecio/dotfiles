@@ -22,7 +22,7 @@ SHELL    := /bin/zsh
 # zsh (ARM-native on Apple Silicon). /bin/bash on macOS is a legacy x86 binary
 # that triggers Rosetta and breaks `brew` operations under /opt/homebrew.
 
-REPO     := $(HOME)/dotfiles
+REPO     := $(CURDIR)
 SOURCE   := $(REPO)/home
 
 CYAN  := \033[36m
@@ -35,7 +35,7 @@ RESET := \033[0m
 
 .PHONY: help \
         apply diff edit status sync lint test \
-        bootstrap upgrade reinit reset-baseline clean whoami apps cli \
+        bootstrap upgrade reinit clean whoami apps cli \
         ext ext-diff ext-dump ext-prune \
         skills skills-pull skills-diff skills-adopt skills-test \
         xcode-clt brew brew-bundle chezmoi-init fzf-install tpm-install hooks-install
@@ -70,7 +70,7 @@ status: ## Show drift between repo and live
 		printf "%s\n" "$$out"; \
 	fi
 
-sync: reinit reset-baseline apply lint ## Full re-sync: regen chezmoi config, reset baseline, apply, lint
+sync: reinit apply lint ## Full re-sync: regen chezmoi config, apply, lint
 	@printf "$(GREEN)✓ Sync complete!$(RESET) Run '$(CYAN)reload$(RESET)' in your shell.\n"
 
 lint: ## Run pre-commit on all files
@@ -102,19 +102,6 @@ reinit: ## Regenerate ~/.config/chezmoi/chezmoi.toml from updated template
 	@rm -f "$(HOME)/.config/chezmoi/chezmoi.toml"
 	@chezmoi init --source="$(SOURCE)"
 	@printf "$(GREEN)✓ chezmoi.toml regenerated$(RESET)\n"
-
-reset-baseline: ## Regenerate .secrets.baseline using pre-commit's detect-secrets
-	@printf "$(YELLOW)→ Regenerating .secrets.baseline...$(RESET)\n"
-	@DS=$$(find $(HOME)/.cache/pre-commit -path '*detect-secrets*/py_env-*/bin/detect-secrets' 2>/dev/null | head -1); \
-	if [ -z "$$DS" ]; then \
-		printf "$(YELLOW)→ Installing pre-commit detect-secrets venv...$(RESET)\n"; \
-		pre-commit install-hooks >/dev/null 2>&1 || true; \
-		DS=$$(find $(HOME)/.cache/pre-commit -path '*detect-secrets*/py_env-*/bin/detect-secrets' 2>/dev/null | head -1); \
-	fi; \
-	if [ -z "$$DS" ]; then DS=detect-secrets; fi; \
-	rm -f .secrets.baseline; \
-	$$DS scan > .secrets.baseline
-	@printf "$(GREEN)✓ .secrets.baseline regenerated$(RESET)\n"
 
 clean: ## Remove stale shell caches (zcompdump, etc.)
 	@rm -f ~/.zcompdump* 2>/dev/null || true
@@ -227,7 +214,7 @@ tpm-install: ## Install tmux plugin manager (rare — only on fresh Mac)
 		git clone https://github.com/tmux-plugins/tpm "$(HOME)/.tmux/plugins/tpm"; \
 	fi
 
-hooks-install: apply ## Install pre-commit git hooks (rare — only on fresh Mac)
+hooks-install: ## Install pre-commit git hooks (rare — only on fresh Mac)
 	@printf "$(YELLOW)→ Installing pre-commit hooks...$(RESET)\n"
 	@pre-commit install
 	@printf "$(GREEN)✓ pre-commit hooks installed$(RESET)\n"

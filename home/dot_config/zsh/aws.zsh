@@ -9,18 +9,21 @@ _AWS_REGIONS=(us-east-1 us-east-2 us-west-1 us-west-2 ca-central-1
 
 _AWS_REGION_PATTERN='^[a-z]{2}(-[a-z]+)+-[0-9]+$'
 
-_AWS_AWK_BLOCK_MATCH='($0=="[profile " p "]" || $0=="[" p "]")'
+_AWS_AWK_BLOCK_MATCH='((NF==2 && $1=="[profile" && $2==p "]") || (NF==1 && $1=="[" p "]"))'
 
 _aws_profiles() {
   local cfg="${AWS_CONFIG_FILE:-$HOME/.aws/config}"
   local cred="${AWS_SHARED_CREDENTIALS_FILE:-$HOME/.aws/credentials}"
+  # macOS awk aborts on a missing file, which would drop the other file's profiles too
+  local -a files=($cfg(N) $cred(N))
+  (( $#files )) || return 0
   awk -v cf="$cred" '
     FNR==1 { incred = (FILENAME == cf) }
     /^[[:space:]]*\[/ {
       s=$0; sub(/^[[:space:]]*\[[[:space:]]*/, "", s); sub(/[[:space:]]*\].*$/, "", s)
       if (incred || s == "default") print s
       else if (s ~ /^profile[[:space:]]+/) { sub(/^profile[[:space:]]+/, "", s); print s }
-    }' "$cfg" "$cred" 2>/dev/null | awk '!seen[$0]++'
+    }' $files 2>/dev/null | awk '!seen[$0]++'
 }
 
 _aws_profile_known() {
@@ -35,7 +38,7 @@ _aws_profile_is_sso() {
   local profile="$1"
   local cfg="${AWS_CONFIG_FILE:-$HOME/.aws/config}"
   [[ -f "$cfg" ]] || return 1
-  awk -v p="$profile" "${_AWS_AWK_BLOCK_MATCH} {f=1; next} /^\[/ {f=0} f && /^[[:space:]]*(sso_session|sso_start_url)[[:space:]]*=/{ s=1 } END{ exit s?0:1 }" "$cfg"
+  awk -v p="$profile" "${_AWS_AWK_BLOCK_MATCH} {f=1; next} /^[[:space:]]*\[/ {f=0} f && /^[[:space:]]*(sso_session|sso_start_url)[[:space:]]*=/{ s=1 } END{ exit s?0:1 }" "$cfg"
 }
 
 _aws_valid_region() {
@@ -64,7 +67,7 @@ _aws_account_names_refresh() {
   cache_dir="${cache_file:h}"
   mkdir -p "$cache_dir" || return 1
   tmp="${cache_file}.$$"
-  print -r -- "$out" >"$tmp" || { rm -f "$tmp"; return 1 }
+  (umask 077; print -r -- "$out" >"$tmp") || { rm -f "$tmp"; return 1 }
   mv -f "$tmp" "$cache_file" || { rm -f "$tmp"; return 1 }
 }
 
@@ -98,7 +101,7 @@ awsp() {
     local cfg="${AWS_CONFIG_FILE:-$HOME/.aws/config}"
     local cache=$(_aws_account_names_cache)
     [[ -f "$cache" ]] || _aws_account_names_refresh
-    local preview="awk -v p={1} '${_AWS_AWK_BLOCK_MATCH} {f=1; print; next} /^\[/ {f=0} f' ${(q)cfg}"
+    local preview="awk -v p={1} '${_AWS_AWK_BLOCK_MATCH} {f=1; print; next} /^[[:space:]]*\[/ {f=0} f' ${(q)cfg}"
     profile=$(_aws_account_names_menu | fzf --delimiter=$'\t' --with-nth=2 --accept-nth=1 \
       --prompt='AWS profile> ' --height=40% --reverse \
       --preview "$preview" --preview-window=right,60%)

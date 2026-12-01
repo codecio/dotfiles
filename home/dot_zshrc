@@ -15,6 +15,7 @@ setopt HIST_VERIFY
 setopt EXTENDED_HISTORY
 
 # --- Environment ---
+typeset -U path PATH fpath FPATH
 export CLICOLOR=1
 [[ -d /usr/local/sbin ]] && export PATH=/usr/local/sbin:$PATH
 
@@ -88,8 +89,10 @@ command -v aws &>/dev/null && [ -f ~/.config/zsh/aws.zsh ] && source ~/.config/z
 # --- fzf ---
 [ -f ~/.config/fzf/fzf.zsh ] && source ~/.config/fzf/fzf.zsh
 (( $+widgets[fzf-cd-widget] )) && bindkey "ç" fzf-cd-widget   # ALT-C fallback when Option is not Meta
+# fzf owns Ctrl-R; the sequence is what Ghostty's ctrl+shift+r keybind sends
+(( $+widgets[atuin-search] )) && bindkey '^[[114;6u' atuin-search
 
-export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
+export FZF_DEFAULT_OPTS="\
 --color=fg:#c0caf5,bg:#1a1b26,fg+:#c0caf5,bg+:#292e42,hl:#3d59a1,hl+:#7aa2f7,info:#737aa2,marker:#bb9af7,prompt:#7dcfff,spinner:#7dcfff,pointer:#7dcfff,header:#9ece6a,border:#565f89,label:#a9b1d6,query:#c0caf5,selected-bg:#33467c \
 --border=rounded \
 --border-label= \
