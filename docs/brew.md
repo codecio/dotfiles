@@ -2,8 +2,6 @@
 
 Four Brewfiles: core toolchain, daily CLI toolkit, GUI apps, and a historical archive.
 
-> **See also:** [toolkit.md](toolkit.md) — per-tool descriptions, usage examples, and doc links for every entry in `Brewfile`, `Brewfile.cli`, and `Brewfile.apps`.
-
 ## Core (`Brewfile`)
 
 <details>

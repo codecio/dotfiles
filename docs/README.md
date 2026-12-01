@@ -7,7 +7,6 @@ How this repo is laid out, and where each topic lives. `make help` is the comman
 ```
 dotfiles/                  git clone target; chezmoi sourceDir after init
 ├── AGENTS.md              Cursor agent baseline + session resume pointers
-├── .cursor/rules/         always-applied project rules (dotfiles.mdc)
 ├── .cursor/skills/        project skills (e.g. resume-dotfiles)
 ├── home/                  chezmoi source (.chezmoiroot = home)
 │   ├── dot_*              → ~/.foo
@@ -36,7 +35,6 @@ Edit `home/`, then `make apply`. Do not edit live `~/.zshrc` / `~/.gitconfig`.
 | [brew.md](brew.md) | Core vs cli vs apps vs archive |
 | [editors.md](editors.md) | VS Code + Cursor Extfile sync |
 | [python.md](python.md) | Interpreters, uv, pip guard |
-| [toolkit.md](toolkit.md) | Per-tool purpose, usage, links |
 | [cursor-plugins.md](cursor-plugins.md) | Cursor plugins, personal skills, upstream sync, what the CLI loads |
 | [workflow/long-running-cursor-tasks.md](workflow/long-running-cursor-tasks.md) | Run a long Cursor task across sessions with handoff, loop, and resume |
 `docs/research/` is gitignored local notes. Durable conclusions belong in the pages above.

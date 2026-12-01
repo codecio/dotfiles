@@ -7,10 +7,11 @@ Chezmoi-managed **work-machine** dotfiles for macOS (`github.com/codecio/dotfile
 - Edit chezmoi source under `home/`, then `make apply`. Do not edit live `~/.zshrc`, `~/.gitconfig`, or other applied files in place.
 - `Brewfile` is dotfiles-required CLI only. Daily tools go in `Brewfile.cli`, GUI casks in `Brewfile.apps`.
 - `Extfile` entries must resolve on **both** Microsoft Marketplace and OpenVSX, or `make ext` fails on one editor.
-- Public repo. No employer hostnames, fleet IPs, or secrets in committed files. Work-derived skills live in the private work repo, never in `Skillfile`.
+- Public repo. No employer names, hostnames, fleet IPs, or secrets in committed files. Work-derived skills live in the private work repo, never in `Skillfile`.
+- Repo files stay plaintext. SOPS, age, and Bitwarden stay out of `chezmoi apply` and the core `Brewfile`; their CLIs may sit in `Brewfile.cli` as optional tools.
+- `Brewfile.archive` is a gitignored local reference. Leave it uncommitted.
+- `vendor/` is pristine upstream. Change skills under `home/dot_cursor/skills/` and update them with `make skills-pull`, never `npx skills update`, which overwrites local edits.
 - Do not add Cursor **agent** shell integration globally in `home/dot_zshrc` (network latency on every shell). See `docs/shell.md`.
-
-Always-on guardrails also live in `.cursor/rules/dotfiles.mdc` (same content, rule injection).
 
 ## First commands
 
@@ -35,7 +36,7 @@ Bootstrap and Brew splits: [docs/bootstrap.md](docs/bootstrap.md), [docs/brew.md
 | `Skillfile` / `Skillfile.lock` / `vendor/` | Personal Cursor skills: upstream sources, pinned commits, pristine upstream copies |
 | `docs/` | Human runbooks |
 
-Git identity is **path-based** (`includeIf` in `home/dot_gitconfig.tmpl`), not per laptop. Do not collapse work and personal profiles.
+Git identity is **path-based** (`includeIf` in `home/dot_gitconfig.tmpl`), not per laptop: `~/development/` is work, `~/home/` and `~/dotfiles` are personal. Do not collapse work and personal profiles.
 
 Machine-local only (not in git): `~/.zshenv.local`, `~/.zshrc.local`, `Skillfile.local`.
 
@@ -43,7 +44,7 @@ Machine-local only (not in git): `~/.zshenv.local`, `~/.zshrc.local`, `Skillfile
 
 Models do not retain memory between chats. Use repo files first, then attach prior context.
 
-1. Read this file and `.cursor/rules/dotfiles.mdc`.
+1. Read this file.
 2. Reconstruct state from git (`git status`, `git log -5`, `git diff` vs `main`). Treat the branch and commits as authoritative over chat summary.
 3. Optional prior context: `@Chats` for a previous Cursor thread, or invoke `@handoff` (personal skill under `~/.cursor/skills/handoff` after `make apply`) for a compact handoff doc.
 4. For structured resume in this repo, run **`/resume-dotfiles`** (project skill in `.cursor/skills/resume-dotfiles/`).
@@ -58,7 +59,9 @@ Do not redo work already landed on the branch unless verification failed on the 
 | New dotfile | Edit `home/` or `chezmoi add ~/.foo`, then `make apply` |
 | Core CLI for dotfiles | `Brewfile` + `make brew-bundle` |
 | Daily CLI / GUI | `Brewfile.cli` / `Brewfile.apps` + `make cli` / `make apps` |
-| Editor extensions | Edit `Extfile*` + `make ext`; drift check `make ext-diff` |
+| Add editor extension | Install it in either editor, then `make ext-dump` + `make ext` (or edit `Extfile*` + `make ext`) |
+| Remove editor extension | Delete its line from the `Extfile` set, `make ext-prune`, then `make ext-prune FORCE=1`. A GUI uninstall alone is undone by the next `make ext` |
+| Check editor drift | `make ext-diff` |
 | Cursor plugins & skills | [docs/cursor-plugins.md](docs/cursor-plugins.md); personal skills in `home/dot_cursor/skills/` |
 | Update skills from upstream | `make skills`, then `make skills-pull NAME=x`, review `git diff`, `make apply` |
 

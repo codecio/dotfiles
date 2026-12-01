@@ -76,7 +76,14 @@ Minimal config with character prompt symbols. Extend as needed.
 |-------------|-------------|
 | `home/dot_config/zsh/aws.zsh` | `~/.config/zsh/aws.zsh` |
 
-`dot_zshrc` sources this file after `compinit` when the `aws` CLI is installed. It defines `awsp`, `awsr`, `awsu`, and `awsw`. Usage is in [toolkit.md](toolkit.md#awscli).
+`dot_zshrc` sources this file after `compinit` when the `aws` CLI is installed. It defines `awsp`, `awsr`, `awsu`, and `awsw`.
+
+```bash
+awsp [profile] [region]   # switch profile (fzf picker if no profile); SSO login when expired
+awsr [region]             # switch region (fzf picker if no region)
+awsu                      # clear AWS session variables
+awsw                      # show current profile, region, and caller identity
+```
 
 `awsp` checks the profile and region before it changes any environment variable. For an SSO profile, it first runs `aws sts get-caller-identity`. If that fails, it runs `aws sso login`. A failed login leaves the shell unchanged.
 
