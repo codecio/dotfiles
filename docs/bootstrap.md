@@ -56,7 +56,7 @@ make ext              # optional: editor extensions from Extfile (after apps if 
 | `brew` | Install Homebrew if missing |
 | `brew-bundle` | `brew bundle --file=~/dotfiles/Brewfile` |
 | `chezmoi-init` | `chezmoi init --source=~/dotfiles/home` |
-| `apply` | `chezmoi diff` + `chezmoi apply` (includes `~/.config/fzf/fzf.zsh`) |
+| `apply` | `chezmoi diff` + `chezmoi apply` |
 | `tpm-install` | Clone TPM to `~/.tmux/plugins/tpm` |
 | `hooks-install` | `pre-commit install` |
 
