@@ -8,8 +8,7 @@ Pick up work on `github.com/codecio/dotfiles` after a new chat or agent swap.
 
 ## Read first
 
-1. [AGENTS.md](../../../AGENTS.md) at the repo root (identity, non-negotiables, doc index).
-2. `.cursor/rules/dotfiles.mdc` (always-applied guardrails).
+[AGENTS.md](../../../AGENTS.md) at the repo root (identity, non-negotiables, doc index).
 
 Do not edit live `~/.foo` files. All dotfile changes go through `home/` and `make apply`.
 
