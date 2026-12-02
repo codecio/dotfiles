@@ -26,5 +26,3 @@ brew "gh"
 
 # Pre-commit guard
 brew "pre-commit"
-brew "gitleaks"
-brew "detect-secrets"

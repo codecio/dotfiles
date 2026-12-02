@@ -17,7 +17,7 @@ Config paths in the chezmoi `home/` tree and live destinations after `chezmoi ap
 
 **Hooks:** atuin, zoxide, direnv — each gated on `command -v`. fastfetch is **not** auto-run.
 
-**Homebrew prefix:** login shells get `HOMEBREW_PREFIX` from `brew shellenv` in `~/.zprofile` (ARM `/opt/homebrew` or Intel `/usr/local`). `dot_zshrc` and `fzf.zsh` use that variable. They do not call `brew --prefix` on every interactive start.
+**Homebrew prefix:** login shells get `HOMEBREW_PREFIX` from `brew shellenv` in `~/.zprofile` (ARM `/opt/homebrew` or Intel `/usr/local`). `dot_zshrc` uses that variable. It does not call `brew --prefix` on every interactive start.
 
 **Completions:** `compinit -C` reuses `~/.zcompdump` when it is younger than 24 hours. `make clean` deletes the dump so the next shell rebuilds it. `zsh-syntax-highlighting` is sourced last, only if the file exists.
 
@@ -45,13 +45,9 @@ Minimal config with character prompt symbols. Extend as needed.
 ## fzf
 
 <details>
-<summary>~/.config/fzf/fzf.zsh + FZF_* opts in zshrc</summary>
+<summary>fzf --zsh + FZF_* opts in zshrc</summary>
 
-| Repo source | Destination |
-|-------------|-------------|
-| `home/dot_config/fzf/fzf.zsh` | `~/.config/fzf/fzf.zsh` |
-
-`dot_zshrc` sources **only** `~/.config/fzf/fzf.zsh` (not `~/.fzf.zsh`). That file adds fzf to `PATH`, loads completion, and installs key bindings from the Homebrew fzf package. An old `~/.fzf.zsh` from `fzf/install` is unused and can be deleted.
+`dot_zshrc` loads completion and key bindings with `source <(fzf --zsh)`. An old `~/.fzf.zsh` or `~/.config/fzf/fzf.zsh` is unused and can be deleted.
 
 **Appearance** (`FZF_DEFAULT_OPTS` in `dot_zshrc`): Tokyo Night palette, `--border=rounded`.
 
@@ -140,7 +136,7 @@ After apply: `prefix + I` in tmux to install plugins (bootstrap clones TPM if mi
 
 ## Git ignores
 
-Global patterns live in `home/dot_gitignore_global` → `~/.gitignore_global`, wired through `core.excludesfile` in `dot_gitconfig.tmpl`. See [chezmoi.md](chezmoi.md#git-identity).
+Global patterns live in `home/dot_gitignore_global` → `~/.gitignore_global`, wired through `core.excludesfile` in `dot_gitconfig`. See [chezmoi.md](chezmoi.md#git-identity).
 
 ## Tool cheat-sheet
 

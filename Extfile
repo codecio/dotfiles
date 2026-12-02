@@ -57,8 +57,6 @@ hashicorp.terraform
 ms-kubernetes-tools.vscode-kubernetes-tools
 # Docker CLI integration (official Docker extension)
 docker.docker
-# Dockerfile / compose authoring and container management
-ms-azuretools.vscode-docker
 # Container explorer and lifecycle management
 ms-azuretools.vscode-containers
 # Vagrantfile syntax highlighting

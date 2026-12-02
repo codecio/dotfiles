@@ -6,8 +6,6 @@
 tap "fluxcd/tap"
 # HashiCorp official tap (Terraform, etc.)
 tap "hashicorp/tap"
-# sshpass tap for password-based SSH
-tap "hudochenkov/sshpass"
 # PostFinance tap (topf)
 tap "postfinance/tap"
 # Terraform linter tap (tflint)
@@ -81,7 +79,7 @@ brew "uv"
 # Modern DNS client with colorized output and JSON support
 brew "doggo"
 # Password-based SSH for automation (legacy)
-brew "hudochenkov/sshpass/sshpass"
+brew "sshpass"
 # GNU network utilities (telnet, ftp, etc.)
 brew "inetutils"
 # Subnet math and network calculator

@@ -97,7 +97,7 @@ To remove a skill, delete its `Skillfile` line, `home/dot_cursor/skills/<skill>/
 
 Do not run `npx skills update` on these skills. It replaces the local files and drops your edits.
 
-`make skills-test` runs the tests for `scripts/skills.sh` in a temporary directory.
+`make test` runs the tests for `scripts/skills.sh` in a temporary directory.
 
 </details>
 

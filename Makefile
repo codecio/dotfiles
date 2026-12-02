@@ -37,8 +37,8 @@ RESET := \033[0m
         apply diff edit status sync lint test \
         bootstrap upgrade reinit clean whoami apps cli \
         ext ext-diff ext-dump ext-prune \
-        skills skills-pull skills-diff skills-adopt skills-test \
-        xcode-clt brew brew-bundle chezmoi-init fzf-install tpm-install hooks-install
+        skills skills-pull skills-diff skills-adopt \
+        xcode-clt brew brew-bundle chezmoi-init tpm-install hooks-install
 
 ##@ Daily ops
 
@@ -161,9 +161,6 @@ skills-adopt: ## Start tracking a new Skillfile entry (NAME=x, optional REF=<com
 	$(if $(NAME),,$(error NAME is required, e.g. make skills-adopt NAME=handoff))
 	@$(REPO)/scripts/skills.sh adopt $(NAME) $(REF)
 
-skills-test: ## Run the skills.sh tests in a throwaway temp dir
-	@zsh $(REPO)/scripts/skills.test.sh
-
 ##@ Bootstrap sub-steps (rarely needed individually)
 
 # Each of these is also a prerequisite of `make bootstrap`. Run them
@@ -198,12 +195,6 @@ chezmoi-init: brew-bundle ## Initial chezmoi setup (one-time; use `reinit` after
 	else \
 		printf "$(YELLOW)→ Initializing chezmoi...$(RESET)\n"; \
 		chezmoi init --source="$(SOURCE)"; \
-	fi
-
-fzf-install: ## No-op: fzf bindings are chezmoi-managed (~/.config/fzf/fzf.zsh)
-	@printf "$(GREEN)✓ fzf is applied from home/dot_config/fzf/fzf.zsh$(RESET)\n"
-	@if [[ -f "$(HOME)/.fzf.zsh" ]]; then \
-		printf "$(YELLOW)→ leftover ~/.fzf.zsh from old fzf/install — not sourced; delete if unused$(RESET)\n"; \
 	fi
 
 tpm-install: ## Install tmux plugin manager (rare — only on fresh Mac)

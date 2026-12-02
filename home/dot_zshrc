@@ -1,8 +1,5 @@
 # --- History ---
-# HISTSIZE and SAVEHIST are zsh special parameters read internally.
-# shellcheck disable=SC2034
 HISTSIZE=100000
-# shellcheck disable=SC2034
 SAVEHIST=100000
 setopt APPEND_HISTORY
 setopt INC_APPEND_HISTORY
@@ -69,7 +66,6 @@ command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 
 # --- Completions ---
-autoload -U +X bashcompinit && bashcompinit
 autoload -Uz compinit
 _zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
 if [[ -f $_zcompdump ]] && (( $(date +%s) - $(stat -f %m -- "$_zcompdump") < 86400 )); then
@@ -78,16 +74,11 @@ else
   compinit
 fi
 
-if [[ -n ${HOMEBREW_PREFIX:-} && -x "$HOMEBREW_PREFIX/bin/terraform" ]]; then
-  complete -o nospace -C "$HOMEBREW_PREFIX/bin/terraform" terraform
-fi
-command -v task &>/dev/null && eval "$(task --completion zsh)"
-
 # --- AWS profile helpers (awsp, awsr, awsu, awsw) ---
 command -v aws &>/dev/null && [ -f ~/.config/zsh/aws.zsh ] && source ~/.config/zsh/aws.zsh
 
 # --- fzf ---
-[ -f ~/.config/fzf/fzf.zsh ] && source ~/.config/fzf/fzf.zsh
+command -v fzf &>/dev/null && source <(fzf --zsh)
 (( $+widgets[fzf-cd-widget] )) && bindkey "ç" fzf-cd-widget   # ALT-C fallback when Option is not Meta
 # fzf owns Ctrl-R; the sequence is what Ghostty's ctrl+shift+r keybind sends
 (( $+widgets[atuin-search] )) && bindkey '^[[114;6u' atuin-search

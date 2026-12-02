@@ -17,7 +17,7 @@ Installed by `make bootstrap`. Only tools the dotfile setup itself needs:
 - **Chezmoi + terminal:** chezmoi, ghostty, font-jetbrains-mono-nerd-font
 - **Shell:** starship, atuin, zoxide, direnv, fzf, fd, ripgrep, eza, bat, fastfetch, zsh-syntax-highlighting, tmux
 - **Git:** git, gh
-- **Pre-commit guard:** pre-commit, gitleaks, detect-secrets
+- **Pre-commit guard:** pre-commit (it installs gitleaks and detect-secrets into its own environments)
 
 `brew bundle` skips formulae already installed.
 

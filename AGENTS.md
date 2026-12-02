@@ -36,7 +36,7 @@ Bootstrap and Brew splits: [docs/bootstrap.md](docs/bootstrap.md), [docs/brew.md
 | `Skillfile` / `Skillfile.lock` / `vendor/` | Personal Cursor skills: upstream sources, pinned commits, pristine upstream copies |
 | `docs/` | Human runbooks |
 
-Git identity is **path-based** (`includeIf` in `home/dot_gitconfig.tmpl`), not per laptop: `~/development/` is work, `~/home/` and `~/dotfiles` are personal. Do not collapse work and personal profiles.
+Git identity is **path-based** (`includeIf` in `home/dot_gitconfig`), not per laptop: `~/development/` is work, `~/home/` and `~/dotfiles` are personal. Do not collapse work and personal profiles.
 
 Machine-local only (not in git): `~/.zshenv.local`, `~/.zshrc.local`, `Skillfile.local`.
 
