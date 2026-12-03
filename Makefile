@@ -51,7 +51,7 @@ apply: ## Push pending dotfile changes to live files
 	@printf "$(GREEN)✓ Applied.$(RESET) Run '$(CYAN)reload$(RESET)' to refresh your shell.\n"
 
 diff: ## Preview pending changes (no writes)
-	@out=$$(chezmoi diff); \
+	@out=$$(chezmoi diff) || exit $$?; \
 	if [ -z "$$out" ]; then \
 		printf "  $(GREEN)✓ no drift$(RESET)\n"; \
 	else \
@@ -63,7 +63,7 @@ edit: ## Edit a source file by destination path (make edit FILE=~/.zshrc)
 	@chezmoi edit $(FILE)
 
 status: ## Show drift between repo and live
-	@out=$$(chezmoi status); \
+	@out=$$(chezmoi status) || exit $$?; \
 	if [ -z "$$out" ]; then \
 		printf "  $(GREEN)✓ no drift$(RESET)\n"; \
 	else \
@@ -137,7 +137,7 @@ ext-dump: ## Append extensions installed by hand into the Extfile set
 # Teaching note: dry-run by default, like `brew bundle cleanup`. Only FORCE=1
 # applies; any other value previews.
 ext-prune: ## Uninstall extensions missing from the Extfile set (dry-run; FORCE=1 applies)
-	@EXT_PRUNE_FORCE=$(if $(filter 1,$(FORCE)),1,0) $(REPO)/scripts/ext.sh prune
+	@EXT_PRUNE_FORCE=$(if $(filter x1x,x$(FORCE)x),1,0) $(REPO)/scripts/ext.sh prune
 
 ##@ Cursor skills
 

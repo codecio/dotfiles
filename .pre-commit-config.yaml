@@ -3,6 +3,11 @@ repos:
     rev: v8.30.0
     hooks:
       - id: gitleaks
+      # The stock hook reads only the staged diff, so it scans nothing under --all-files or in CI.
+      - id: gitleaks
+        alias: gitleaks-history
+        name: Detect hardcoded secrets (committed history)
+        entry: gitleaks git --redact --verbose
 
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
