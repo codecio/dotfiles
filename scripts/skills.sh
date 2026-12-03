@@ -130,12 +130,13 @@ snapshot() {
       ref=$(git -C "$dir" rev-parse --verify --quiet "${WANT_REF:-origin/HEAD}^{commit}") || return 3
       git -C "$dir" cat-file -e "$ref:$rel" 2>/dev/null || return 3
       x=$(mktemp -d "$TMP/x.XXXX")
-      git -C "$dir" archive --format=tar "$ref" -- "$rel" | tar -x -C "$x"
-      mv "$x/$rel" "$out/${rel:t}"
+      # No pipe: bsdtar stops reading at the end-of-archive marker, which kills git archive with SIGPIPE.
+      git -C "$dir" archive --format=tar -o "$x.tar" "$ref" -- "$rel" && tar -x -C "$x" -f "$x.tar" \
+        && mv "$x/$rel" "$out/${rel:t}" || die "${E_NAME[i]}: could not extract $s"
     else
       [[ -d $src ]] || return 4
       [[ -e $src/$rel ]] || return 3
-      cp -Rp "$src/$rel" "$out/${rel:t}"
+      cp -Rp "$src/$rel" "$out/${rel:t}" || die "${E_NAME[i]}: could not copy $s"
       ref="copied $(date -u +%Y-%m-%dT%H:%MZ)"
     fi
     SNAP_REFS+=("$s"$'\t'"$ref")

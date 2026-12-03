@@ -173,6 +173,17 @@ check "pull succeeds once the lock can be written" sk pull beta-fork
 check "retried pull moves the lock to c5" test "$(beta_row)" = "beta-fork"$'\t'"up:skills/beta"$'\t'"$C5"
 check "retried pull moves vendor to c5" has "$T/pub/vendor/beta-fork/beta/SKILL.md" "beta v3"
 
+print "snapshot failure"
+print "beta v4" > "$T/up-git/skills/beta/SKILL.md"
+g add -A && g commit -qm c6
+C6=$(git -C "$T/up-git" rev-parse HEAD)
+mkdir "$T/stub" && print -l '#!/bin/sh' 'exit 1' > "$T/stub/tar" && chmod +x "$T/stub/tar"
+nok "pull fails when the snapshot cannot be extracted" env PATH="$T/stub:$PATH" "$SKILLS" -f "$T/pub/Skillfile" pull beta-fork
+check "failed snapshot leaves the lock at c5" test "$(beta_row)" = "beta-fork"$'\t'"up:skills/beta"$'\t'"$C5"
+check "failed snapshot leaves vendor at c5" has "$T/pub/vendor/beta-fork/beta/SKILL.md" "beta v3"
+check "pull succeeds once the snapshot extracts" sk pull beta-fork
+check "retried pull moves the lock to c6" test "$(beta_row)" = "beta-fork"$'\t'"up:skills/beta"$'\t'"$C6"
+
 print "manifest validation"
 print "merge skills/alpha up:skills/alpha" >> "$T/priv/Skillfile"
 print "upstream up $T/up-git" >> "$T/priv/Skillfile"
