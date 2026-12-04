@@ -14,4 +14,4 @@ judgment and prose: claude-sonnet-5-5-high
 arena runners: claude-sonnet-5-5-high, gemini-4-neon-high
 arena cross-judge pool: gemini-4-neon-high, claude-sonnet-5-5-high
 swarm workers: composer-2.5
-interrogate reviewers: claude-sonnet-5-5-high, gemini-4-neon-high
+interrogate reviewers: claude-sonnet-5-5-high, gemini-4-neon-high, gpt-6.2-sol-high
