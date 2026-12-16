@@ -48,5 +48,7 @@ cask "keystore-explorer"
 # Utilities
 # Web browser focusing on privacy
 cask "brave-browser"
+# CPU, memory, disk, and network monitors in the menu bar
+cask "menumeters"
 # Utilise mouse side navigation buttons
 cask "sensiblesidebuttons"

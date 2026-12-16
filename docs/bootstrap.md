@@ -78,3 +78,14 @@ make ext              # optional: editor extensions from Extfile (after apps if 
 - In tmux: `prefix + I` to install TPM plugins
 
 </details>
+
+## Tools installed by hand
+
+<details>
+<summary>Not in any Brewfile</summary>
+
+- Cursor CLI: `curl https://cursor.com/install -fsS | bash`. It has its own installer and updates itself.
+- `centralcli`: `uv tool install centralcli`
+- Perforce command line client (`p4`): download it from the vendor.
+
+</details>

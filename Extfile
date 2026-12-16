@@ -97,6 +97,8 @@ mitchdenny.ecdc
 mechatroner.rainbow-csv
 # .env file syntax highlighting
 mikestead.dotenv
+# Mermaid diagrams in the Markdown preview
+bierner.markdown-mermaid
 # PDF preview in-editor
 tomoki1207.pdf
 # D2 diagram-as-code syntax and preview

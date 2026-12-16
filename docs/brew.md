@@ -58,7 +58,7 @@ make apps
 - **Communication:** Slack, Windows App
 - **Media:** Spotify, Kap
 - **Dev tools:** Cursor, VS Code, Claude, Docker Desktop, Postman, DBeaver Community, Apache Directory Studio, Copilot CLI, Keystore Explorer
-- **Utilities:** Brave Browser, SensibleSideButtons
+- **Utilities:** Brave Browser, SensibleSideButtons, MenuMeters
 
 To add a new GUI app: add a `cask "…"` line under the right section in `Brewfile.apps`, then run `make apps`.
 
