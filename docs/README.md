@@ -15,6 +15,7 @@ dotfiles/                  git clone target; chezmoi sourceDir after init
 │   └── .chezmoi.toml.tmpl → ~/.config/chezmoi/chezmoi.toml on init
 ├── Brewfile*              Homebrew splits — see brew.md
 ├── Extfile*               editor extensions — see editors.md
+├── Macosfile              macOS `defaults` rows — see macos.md
 ├── Makefile               bootstrap + daily ops
 ├── Skillfile              personal Cursor skills and their upstreams — see cursor-plugins.md
 ├── Skillfile.lock         upstream commit each skill was last pulled at (generated)
@@ -34,6 +35,7 @@ Edit `home/`, then `make apply`. Do not edit live `~/.zshrc` / `~/.gitconfig`.
 | [shell.md](shell.md) | zsh, Starship, fzf, tmux, Ghostty, local overrides |
 | [brew.md](brew.md) | Core vs cli vs apps vs archive |
 | [editors.md](editors.md) | VS Code + Cursor Extfile sync |
+| [macos.md](macos.md) | `make macos`, plus the settings only a click sets |
 | [python.md](python.md) | Interpreters, uv, pip guard |
 | [cursor-plugins.md](cursor-plugins.md) | Cursor plugins, personal skills, upstream sync, what the CLI loads |
 | [workflow/long-running-cursor-tasks.md](workflow/long-running-cursor-tasks.md) | Run a long Cursor task across sessions with handoff, loop, and resume |

@@ -14,7 +14,8 @@ After bootstrap, use `make <target>` from the repo root for daily ops (`make hel
 3. `cd ~/dotfiles && make bootstrap` — Homebrew, core Brewfile, chezmoi init/apply, TPM, pre-commit hooks
 4. Open a new terminal, so the login shell picks up Homebrew's `PATH` and the applied dotfiles
 5. `gh auth login` once for the personal account and once for the work account
-6. `make lint`
+6. `make macos` to preview, `make macos FORCE=1` to apply, then the click-only settings in [macos.md](macos.md)
+7. `make lint`
 
 Daily extras are **not** in bootstrap — install when you want them: `make cli`, `make apps`, then `make ext` (see [editors.md](editors.md): apps before ext).
 

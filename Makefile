@@ -37,7 +37,7 @@ RESET := \033[0m
 .PHONY: help \
         apply diff edit status sync lint test \
         bootstrap upgrade reinit clean whoami apps cli \
-        ext ext-diff ext-dump ext-prune \
+        ext ext-diff ext-dump ext-prune macos \
         skills skills-pull skills-diff skills-adopt \
         xcode-clt brew brew-bundle chezmoi-init tpm-install hooks-install
 
@@ -142,6 +142,12 @@ ext-dump: ## Append extensions installed by hand into the Extfile set
 # applies; any other value previews.
 ext-prune: ## Uninstall extensions missing from the Extfile set (dry-run; FORCE=1 applies)
 	@EXT_PRUNE_FORCE=$(if $(filter x1x,x$(FORCE)x),1,0) $(REPO)/scripts/ext.sh prune
+
+##@ macOS settings
+
+# Teaching note: dry-run by default, same rule as ext-prune. Only FORCE=1 writes.
+macos: ## Show macOS settings that differ from Macosfile (FORCE=1 applies)
+	@MACOS_FORCE=$(if $(filter x1x,x$(FORCE)x),1,0) $(REPO)/scripts/macos.sh
 
 ##@ Cursor skills
 

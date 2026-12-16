@@ -1,0 +1,34 @@
+# macOS settings: domain|key|type|value. A domain may start with -currentHost.
+# Types: string, int, float, bool (1 or 0). Applied by `make macos FORCE=1`.
+-g|AppleInterfaceStyle|string|Dark
+-g|AppleShowAllExtensions|bool|1
+-g|KeyRepeat|int|2
+-g|InitialKeyRepeat|int|12
+-g|ApplePressAndHoldEnabled|bool|0
+-g|AppleActionOnDoubleClick|string|Maximize
+-g|AppleKeyboardUIMode|int|1
+-g|com.apple.trackpad.scaling|float|0.875
+-g|com.apple.mouse.scaling|float|1.5
+-g|com.apple.scrollwheel.scaling|float|0.3125
+com.apple.AppleMultitouchTrackpad|Clicking|bool|1
+com.apple.driver.AppleBluetoothMultitouch.trackpad|Clicking|bool|1
+com.apple.dock|autohide|bool|1
+com.apple.dock|tilesize|int|47
+com.apple.finder|ShowStatusBar|bool|1
+com.apple.finder|ShowPathbar|bool|1
+com.apple.finder|FXPreferredViewStyle|string|Nlsv
+com.apple.finder|NewWindowTarget|string|PfHm
+com.apple.finder|ShowHardDrivesOnDesktop|bool|1
+com.apple.finder|ShowExternalHardDrivesOnDesktop|bool|1
+com.apple.finder|ShowRemovableMediaOnDesktop|bool|1
+com.apple.finder|ShowMountedServersOnDesktop|bool|1
+com.apple.menuextra.clock|ShowSeconds|bool|1
+com.apple.WindowManager|EnableStandardClickToShowDesktop|bool|0
+com.apple.WindowManager|EnableTilingByEdgeDrag|bool|0
+com.apple.WindowManager|EnableTopTilingByEdgeDrag|bool|0
+com.apple.WindowManager|EnableTilingOptionAccelerator|bool|0
+-currentHost com.apple.controlcenter|BatteryShowPercentage|bool|1
+com.knollsoft.Rectangle|launchOnLogin|bool|1
+com.knollsoft.Rectangle|alternateDefaultShortcuts|bool|1
+com.knollsoft.Rectangle|subsequentExecutionMode|int|1
+com.knollsoft.Rectangle|SUEnableAutomaticChecks|bool|0
