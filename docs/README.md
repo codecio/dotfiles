@@ -34,7 +34,7 @@ Edit `home/`, then `make apply`. Do not edit live `~/.zshrc` / `~/.gitconfig`.
 | [chezmoi.md](chezmoi.md) | source tree, init, git identity, apply |
 | [shell.md](shell.md) | zsh, Starship, fzf, tmux, Ghostty, local overrides |
 | [brew.md](brew.md) | Core vs cli vs apps vs archive |
-| [editors.md](editors.md) | VS Code + Cursor Extfile sync |
+| [editors.md](editors.md) | VS Code + Cursor Extfile sync and tracked settings |
 | [macos.md](macos.md) | `make macos`, plus the settings only a click sets |
 | [python.md](python.md) | Interpreters, uv, pip guard |
 | [cursor-plugins.md](cursor-plugins.md) | Cursor plugins, personal skills, upstream sync, what the CLI loads |

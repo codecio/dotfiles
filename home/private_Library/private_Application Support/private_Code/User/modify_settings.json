@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ includeTemplate "merge-json-settings" (dict "stdin" .chezmoi.stdin "tracked" (list (includeTemplate "editor-settings.jsonc" .) (includeTemplate "vscode-settings.jsonc" .))) -}}

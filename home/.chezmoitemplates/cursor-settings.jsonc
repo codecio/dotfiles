@@ -1,0 +1,15 @@
+{
+    "window.autoDetectColorScheme": true,
+    "cursor.composer.queueMessageDefaultBehavior": "steer",
+    "python.defaultInterpreterPath": "/usr/bin/python3",
+    "files.associations": {
+        "*.sops.yml": "yaml"
+    },
+    "sops.beta": false,
+    "sops.binPath": "/opt/homebrew/bin/sops",
+    "sops.defaults.ageKeyFile": "{{ .chezmoi.homeDir }}/.config/sops/age/keys.txt",
+    "projectManager.git.baseFolders": [
+        "{{ .chezmoi.homeDir }}/development/",
+        "{{ .chezmoi.homeDir }}/homelab/"
+    ]
+}

@@ -172,11 +172,18 @@ Uninstalling through the editor UI alone is not enough: `make ext-diff` will rep
 
 ## Settings
 
-`settings.json` is **not** managed here — the two editors have their own copies at:
+`make apply` merges the tracked keys into each editor's `settings.json` and leaves every other key alone, so private keys and keys an editor or extension wrote survive. Tracked keys take the repo's value. Objects merge key by key, and arrays are replaced whole.
 
-```text
-~/Library/Application Support/Code/User/settings.json
-~/Library/Application Support/Cursor/User/settings.json
-```
+| File in `home/.chezmoitemplates/` | Keys for |
+|---|---|
+| `editor-settings.jsonc` | VS Code and Cursor |
+| `vscode-settings.jsonc` | VS Code only |
+| `cursor-settings.jsonc` | Cursor only |
 
-They are near-identical today, differing only in `git.addAICoAuthor` (VS Code), plus `projectManager.git.baseFolders` and `window.autoDetectColorScheme` (Cursor). Cursor's copy also lost its section comments during the original import. Folding both into one chezmoi template is a future option.
+The merge lives in `merge-json-settings`, called from each editor's `modify_settings.json`. A file that already holds every tracked value is left as written. Otherwise it is rewritten as plain JSON with sorted keys, so comments in the live file are lost.
+
+To keep a changed setting, copy the key into the matching tracked file, then `make apply`. Run `make diff` first. It shows the tracked keys apply would revert, so a UI change you forgot to copy is visible before it is lost.
+
+Do not track a key whose value is private. `cSpell.userWords` and `remote.SSH.remotePlatform` stay untracked for that reason. Write a home path as `{{ .chezmoi.homeDir }}/...`. `make test` fails if a tracked file holds one of these.
+
+`~/.vimrc` is a plain tracked file, `home/dot_vimrc`.
