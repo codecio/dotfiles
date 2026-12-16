@@ -12,7 +12,9 @@ After bootstrap, use `make <target>` from the repo root for daily ops (`make hel
 1. Install Xcode CLT: `xcode-select --install`
 2. Clone repo to `~/dotfiles`
 3. `cd ~/dotfiles && make bootstrap` — Homebrew, core Brewfile, chezmoi init/apply, TPM, pre-commit hooks
-4. `make lint`
+4. Open a new terminal, so the login shell picks up Homebrew's `PATH` and the applied dotfiles
+5. `gh auth login` once for the personal account and once for the work account
+6. `make lint`
 
 Daily extras are **not** in bootstrap — install when you want them: `make cli`, `make apps`, then `make ext` (see [editors.md](editors.md): apps before ext).
 
@@ -28,7 +30,7 @@ Many core Brewfile tools may already be installed. Individual targets skip when 
 | Target | Skip when |
 |--------|-----------|
 | `make xcode-clt` | `xcode-select -p` succeeds |
-| `make brew` | `brew` in PATH |
+| `make brew` | `brew` in PATH or `/opt/homebrew/bin/brew` is executable |
 | `make brew-bundle` | per-formula (Homebrew skips installed) |
 | `make chezmoi-init` | `~/.config/chezmoi/chezmoi.toml` exists |
 | `make tpm-install` | `~/.tmux/plugins/tpm` exists |
@@ -60,6 +62,8 @@ make ext              # optional: editor extensions from Extfile (after apps if 
 | `tpm-install` | Clone TPM to `~/.tmux/plugins/tpm` |
 | `hooks-install` | `pre-commit install` |
 
+`brew-bundle` and everything after it run in a second `make` with `/opt/homebrew/bin` first on `PATH`, because a fresh Mac's first terminal does not have it yet.
+
 </details>
 
 ## Reminders (not automated)
@@ -71,8 +75,6 @@ make ext              # optional: editor extensions from Extfile (after apps if 
 - `make cli` — daily CLI formulae from `Brewfile.cli`
 - `make apps` — GUI casks from `Brewfile.apps`
 - `make ext` — VS Code and Cursor extensions from `Extfile` (+ per-editor deltas)
-- `gh auth login`
-- `atuin register`
 - In tmux: `prefix + I` to install TPM plugins
 
 </details>

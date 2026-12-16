@@ -145,7 +145,7 @@ Global patterns live in `home/dot_gitignore_global` → `~/.gitignore_global`, w
 
 | Tool | Reminder |
 |------|----------|
-| atuin | `atuin register` after install |
+| atuin | Ctrl+Shift+R in Ghostty; history stays on this Mac |
 | zoxide | `z <dir>` to jump |
 | direnv | `.envrc` in project dirs |
 | eza | `alias ll` still uses `ls` — switch to `eza` later |

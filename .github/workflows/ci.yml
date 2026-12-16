@@ -26,3 +26,15 @@ jobs:
           key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
       - run: pip install pre-commit==4.6.2
       - run: make lint test
+
+  fresh-mac:
+    runs-on: macos-latest
+    env:
+      FRESH_PATH: /usr/bin:/bin:/usr/sbin:/sbin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          cp -R "$GITHUB_WORKSPACE" "$RUNNER_TEMP/home/dotfiles"
+      - run: env -i HOME="$RUNNER_TEMP/home" USER="$USER" PATH="$FRESH_PATH" HOMEBREW_NO_AUTO_UPDATE=1 make -C "$RUNNER_TEMP/home/dotfiles" bootstrap
+      - run: env -i HOME="$RUNNER_TEMP/home" USER="$USER" PATH="$FRESH_PATH" zsh -l -c 'cd ~/dotfiles && make lint test'
