@@ -8,6 +8,8 @@ tap "fluxcd/tap"
 tap "hashicorp/tap"
 # PostFinance tap (topf)
 tap "postfinance/tap"
+# Sidero Labs tap (talosctl)
+tap "siderolabs/tap"
 # Terraform linter tap (tflint)
 tap "terraform-linters/tap"
 
@@ -44,8 +46,12 @@ brew "fluxcd/tap/flux"
 brew "hashicorp/tap/terraform"
 # Kubernetes package manager
 brew "helm"
+# Terminal UI for Kubernetes clusters
+brew "k9s"
 # Fast context and namespace switching (kubectx / kubens)
 brew "kubectx"
+# Kubernetes command-line client (kubectl)
+brew "kubernetes-cli"
 # Kubernetes native configuration management
 brew "kustomize"
 # Local Kubernetes cluster for testing
@@ -54,6 +60,8 @@ brew "minikube"
 cask "postfinance/tap/topf"
 # Multi-pod / multi-container log tailing for Kubernetes
 brew "stern"
+# Talos Linux cluster CLI
+brew "siderolabs/tap/talosctl"
 # Auto-generate documentation from Terraform modules
 brew "terraform-docs"
 # Terraform linter
