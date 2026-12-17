@@ -77,8 +77,10 @@ sync: reinit apply lint ## Full re-sync: regen chezmoi config, apply, lint
 lint: ## Run pre-commit on all files
 	@pre-commit run --all-files
 
+# In a linked worktree, git rebase --exec exports GIT_DIR, which aims a test's scratch repo at this one.
 test: ## Run every scripts/*.test.sh
-	@rc=0; for f in $(REPO)/scripts/*.test.sh; do \
+	@unset $$(git rev-parse --local-env-vars); \
+	rc=0; for f in $(REPO)/scripts/*.test.sh; do \
 		printf "$(CYAN)→ $${f:t}$(RESET)\n"; \
 		zsh "$$f" || rc=1; \
 	done; exit $$rc

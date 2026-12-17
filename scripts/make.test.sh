@@ -67,5 +67,19 @@ for want in "Xcode CLT already installed" "Homebrew already installed" "chezmoi 
 done
 if [[ $out != *"Installing Homebrew"* && $out != *"Installing Xcode"* && $out != *"Installing tmux"* && $out != *"Initializing"* ]]; then ok "second run starts no install"; else bad "second run installs: $out"; fi
 
+print "\ntest: git's repo variables from a rebase do not reach the test scripts"
+decoy=$(mktemp -d)
+trap 'rm -rf "$stub" "$fresh" "$decoy"' EXIT
+mkdir -p "$decoy/repo" "$decoy/probe/scripts" "$decoy/scratch"
+dg() { git -C "$decoy/repo" -c user.name=t -c user.email=t@t "$@"; }
+dg init -q -b main && dg commit -q --allow-empty -m decoy
+print -l "git -C $decoy/scratch init -q -b main" \
+  "git -C $decoy/scratch -c user.name=t -c user.email=t@t commit -q --allow-empty -m probe" > "$decoy/probe/scripts/probe.test.sh"
+before=$(dg rev-parse HEAD; dg config core.bare)
+# -f with -C a scratch folder: the target runs the probe instead of this file again.
+GIT_DIR="$decoy/repo/.git" GIT_WORK_TREE="$decoy/repo" make -s -C "$decoy/probe" -f "$REPO/Makefile" test > /dev/null 2>&1 && rc=0 || rc=$?
+if (( rc == 0 )) && [[ -d $decoy/scratch/.git ]]; then ok "the probe gets its own repo"; else bad "probe, rc=$rc"; fi
+if [[ $(dg rev-parse HEAD; dg config core.bare) == $before ]]; then ok "the repo named by GIT_DIR is untouched"; else bad "GIT_DIR repo changed: $(dg log --format=%s -1; dg config core.bare)"; fi
+
 print "\n$pass passed, $fail failed"
 (( fail == 0 ))
