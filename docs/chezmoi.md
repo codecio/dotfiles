@@ -15,6 +15,7 @@ Chezmoi maps files under `home/` to your home directory:
 | `dot_config/zsh/aws.zsh` | `~/.config/zsh/aws.zsh` | `dot_config/` → `.config/` |
 | `private_dot_ssh/private_config` | `~/.ssh/config` | directory `private_` → `~/.ssh` mode 700; file `private_` → mode 600 |
 | `*.tmpl` | rendered on apply | Go templates; `.tmpl` suffix stripped |
+| `modify_settings.json` | `settings.json` | merges tracked keys into the live file and keeps the rest; see [editors.md](editors.md) |
 
 Edit files in `~/dotfiles/home/` (or use `chezmoi edit ~/.zshrc` to open the source path).
 

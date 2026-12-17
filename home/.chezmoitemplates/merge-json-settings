@@ -1,0 +1,9 @@
+{{- $cur := dict -}}
+{{- if trim .stdin -}}{{- $cur = fromJsonc .stdin -}}{{- end -}}
+{{- $want := deepCopy $cur -}}
+{{- range .tracked -}}{{- $want = mergeOverwrite $want (fromJsonc .) -}}{{- end -}}
+{{- if eq (toJson $cur) (toJson $want) -}}
+{{- .stdin -}}
+{{- else -}}
+{{- toPrettyJson "    " $want -}}
+{{- end -}}
