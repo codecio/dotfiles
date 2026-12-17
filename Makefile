@@ -23,6 +23,7 @@ SHELL    := /bin/zsh
 # that triggers Rosetta and breaks `brew` operations under /opt/homebrew.
 
 REPO     := $(CURDIR)
+BREW_BIN ?= /opt/homebrew/bin
 SOURCE   := $(REPO)/home
 
 CYAN  := \033[36m
@@ -88,7 +89,10 @@ test: ## Run every scripts/*.test.sh
 # bootstrap chains every setup step; each step is also runnable on its own
 # (e.g. `make brew-bundle` to re-bundle without re-installing brew).
 
-bootstrap: xcode-clt brew brew-bundle chezmoi-init apply tpm-install hooks-install ## Full first-time setup on a fresh Mac
+# GNU make 3.81 resolves plain recipe commands with the PATH it started under, so the
+# steps that need Homebrew's tools run in a second make started with that PATH.
+bootstrap: xcode-clt brew ## Full first-time setup on a fresh Mac
+	@PATH="$(BREW_BIN):$$PATH" $(MAKE) --no-print-directory -o xcode-clt -o brew brew-bundle chezmoi-init apply tpm-install hooks-install
 	@printf "$(GREEN)✓ Bootstrap complete!$(RESET) Open a new terminal tab to pick up shell changes.\n"
 
 upgrade: ## Upgrade brew packages + refresh pre-commit hooks (slow)
@@ -178,7 +182,7 @@ xcode-clt: ## Verify/install Xcode Command Line Tools (rare — only on fresh Ma
 	fi
 
 brew: xcode-clt ## Install Homebrew (rare — only on fresh Mac)
-	@if command -v brew &>/dev/null; then \
+	@if command -v brew &>/dev/null || [[ -x $(BREW_BIN)/brew ]]; then \
 		printf "$(GREEN)✓ Homebrew already installed$(RESET)\n"; \
 	else \
 		printf "$(YELLOW)→ Installing Homebrew...$(RESET)\n"; \
