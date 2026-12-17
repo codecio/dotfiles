@@ -62,6 +62,7 @@ Do not redo work already landed on the branch unless verification failed on the 
 | Add editor extension | Install it in either editor, then `make ext-dump` + `make ext` (or edit `Extfile*` + `make ext`) |
 | Remove editor extension | Delete its line from the `Extfile` set, `make ext-prune`, then `make ext-prune FORCE=1`. A GUI uninstall alone is undone by the next `make ext` |
 | Check editor drift | `make ext-diff` |
+| macOS setting | Add or edit a row in `Macosfile`, `make macos` to preview, `make macos FORCE=1` to apply. Click-only settings go in [docs/macos.md](docs/macos.md) |
 | Cursor plugins & skills | [docs/cursor-plugins.md](docs/cursor-plugins.md); personal skills in `home/dot_cursor/skills/` |
 | Update skills from upstream | `make skills`, then `make skills-pull NAME=x`, review `git diff`, `make apply` |
 
